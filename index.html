@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mani Ratnam | Portfolio</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Montserrat:wght@600&family=Roboto:wght@500&family=Oswald:wght@500&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#0d0d0d;
+      --panel:linear-gradient(135deg,#1a1a1a,#000);
+      --cyan:#00eaff;
+      --pink:#ff00c8;
+      --glass:rgba(255,255,255,0.03);
+      --muted:#ccc;
+      --accent:linear-gradient(45deg,#00eaff,#ff00c8);
+      --maxw:1200px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      font-family:"Poppins",sans-serif;
+      background:var(--bg);
+      color:#fff;
+      padding:24px;
+      display:flex;
+      justify-content:center;
+    }
+    .wrap{width:100%;max-width:var(--maxw)}
+
+    /* NAVBAR */
+    .navbar{
+      position:fixed;
+      top:16px;
+      left:50%;
+      transform:translateX(-50%);
+      width:calc(100% - 48px);
+      max-width:var(--maxw);
+      height:70px;
+      padding:0 30px;
+      background:rgba(0,0,0,0.45);
+      backdrop-filter:blur(12px);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.05);
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      z-index:1000;
+    }
+
+    .logo{
+      font-size:22px;
+      font-weight:700;
+      background:var(--accent);
+      -webkit-background-clip:text;
+      color:transparent;
+    }
+
+    .menu-bar{
+      list-style:none;
+      display:flex;
+      gap:26px;
+    }
+
+    .menu-bar a{
+      text-decoration:none;
+      color:#fff;
+      font-weight:600;
+      transition:.2s;
+    }
+    .menu-bar a:hover{
+      color:var(--cyan);
+      transform:translateY(-2px);
+    }
+
+    /* HAMBURGER */
+    .hamburger{
+      display:none;
+      flex-direction:column;
+      gap:4px;
+      cursor:pointer;
+    }
+    .hamburger span{
+      width:28px;
+      height:3px;
+      background:white;
+      border-radius:4px;
+    }
+
+    /* MOBILE MENU */
+    .mobile-menu{
+      position:fixed;
+      top:0;
+      left:-260px;
+      height:100%;
+      width:260px;
+      background:#000;
+      padding:40px 20px;
+      transition:.4s;
+      z-index:1200;
+      display:flex;
+      flex-direction:column;
+      gap:20px;
+    }
+    .mobile-menu a{
+      color:#fff;
+      text-decoration:none;
+      font-size:18px;
+      font-weight:600;
+    }
+    .mobile-menu.show{
+      left:0;
+    }
+
+    /* HERO SECTION */
+    .sec1{
+      margin-top:110px;
+      padding:70px 30px;
+      display:flex;
+      align-items:center;
+      gap:60px;
+      background:var(--panel);
+      border-radius:18px;
+      border:1px solid rgba(255,255,255,0.05);
+      box-shadow:0 20px 60px rgba(0,0,0,0.6);
+    }
+
+    .profile-pic{
+      width:350px;
+      height:350px;
+      border-radius:50%;
+      object-fit:cover;
+      box-shadow:0 0 20px rgba(0,234,255,0.25);
+      animation:float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+      100%{transform:translateY(0)}
+    }
+
+    h1{
+      font-size:58px;
+      background:var(--accent);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+      font-weight:800;
+    }
+
+    .sec-1-2{max-width:650px;display:flex;flex-direction:column;gap:15px}
+    .role{font-size:22px;font-weight:600}
+    .intro{font-size:17px;color:var(--muted);line-height:1.6}
+
+    .btns{display:flex;gap:18px;margin-top:10px;flex-wrap:wrap}
+    .cv-btn,.contact-btn{
+      padding:12px 28px;
+      border-radius:26px;
+      font-weight:700;
+      font-size:15px;
+      cursor:pointer;
+      border:2px solid var(--cyan);
+      background:transparent;
+      color:var(--cyan);
+      transition:.2s;
+    }
+    .cv-btn:hover{background:var(--cyan);color:#000;transform:translateY(-3px)}
+    .contact-btn{
+      border-color:var(--pink);
+      color:var(--pink);
+    }
+    .contact-btn:hover{background:var(--pink);color:#000;transform:translateY(-3px)}
+
+    .social{display:flex;gap:14px;margin-top:12px}
+    .social img{
+      width:44px;height:44px;border-radius:50%;
+      transition:.2s;cursor:pointer
+    }
+    .social img:hover{transform:scale(0.92)}
+
+    /* Section Template */
+    .section{
+      margin-top:32px;
+      padding:26px;
+      background:rgba(255,255,255,0.02);
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.04);
+    }
+    .section-title{font-size:22px;font-weight:700;margin-bottom:14px}
+
+    /* PROJECTS */
+    .projects{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:16px;
+    }
+    .card{
+      background:rgba(255,255,255,0.03);
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,0.05);
+      padding:14px;
+    }
+    .card img{
+      width:100%;
+      height:150px;
+      border-radius:10px;
+      object-fit:cover;
+    }
+
+    /* TECH STACK */
+    .tech-grid{display:flex;flex-wrap:wrap;gap:10px}
+    .tech-pill{
+      padding:10px 14px;
+      background:var(--glass);
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.05);
+      font-size:13px;
+      font-weight:600;
+      color:var(--muted);
+    }
+
+    /* TECHNOLOGIES SECTION (NEW) */
+    .tech-cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:20px;
+      margin-top:15px;
+    }
+    .tech-box{
+      padding:20px;
+      background:rgba(255,255,255,0.04);
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,0.06);
+      text-align:center;
+    }
+    .tech-box h3{
+      margin-top:12px;
+      margin-bottom:6px;
+    }
+
+    .f1{font-family:'Oswald', sans-serif;color:#00eaff;font-size:22px;}
+    .f2{font-family:'Montserrat', sans-serif;color:#ff00c8;font-size:22px;}
+    .f3{font-family:'Roboto', sans-serif;color:#ffae00;font-size:22px;}
+
+    /* Timeline */
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+      gap:14px;
+      margin-top:12px;
+    }
+    .time-card{
+      padding:14px;
+      border-radius:10px;
+      border:1px dashed rgba(255,255,255,0.08);
+    }
+
+    /* Footer */
+    footer{
+      margin-top:20px;
+      padding:14px;
+      display:flex;
+      justify-content:space-between;
+      flex-wrap:wrap;
+      color:var(--muted);
+    }
+
+    /* MOBILE */
+    @media(max-width:900px){
+      .menu-bar{display:none}
+      .hamburger{display:flex}
+      .sec1{flex-direction:column;text-align:center}
+      .profile-pic{width:260px;height:260px}
+      h1{font-size:40px}
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#about">About</a>
+  <a href="#projects">Projects</a>
+  <a href="#skills">Skills</a>
+  <a href="#tech">Technologies</a>
+  <a href="#contact">Contact</a>
+</div>
+
+<div class="wrap">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Portfolio</div>
+
+    <ul class="menu-bar">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#tech">Technologies</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+
+    <div class="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="sec1">
+    <div>
+      <img src="mani.jpg" class="profile-pic" alt="Mani Ratnam">
+    </div>
+
+    <div class="sec-1-2">
+      <span>Hello, I'm</span>
+      <h1>Mani Ratnam</h1>
+      <span class="role">Frontend Developer</span>
+
+      <p class="intro">
+        I am a frontend developer who loves building modern, responsive, and visually appealing websites. I focus on creating clean layouts, smooth interactions, and user-friendly experiences using HTML, CSS, JavaScript, and UI frameworks. I enjoy turning ideas into beautiful interfaces and continuously improving my skills to stay updated with the latest frontend trends.
+      </p>
+
+      <div class="btns">
+        <a href="Mani_Ratnam_CV.pdf" download class="cv-btn">Download CV</a>
+        <button class="contact-btn" onclick="window.location='#contact'">Contact Info</button>
+      </div>
+
+      <div class="social">
+        <img src="https://cdn-icons-png.flaticon.com/512/3536/3536505.png" alt="LinkedIn">
+        <img src="https://tse1.mm.bing.net/th/id/OIP.0VgbEMNmajJq5j85KL_p3wHaHa?rs=1&pid=ImgDetMain&o=7&rm=3" alt="GitHub">
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="section">
+    <div class="section-title">About Me</div>
+    <p style="color:var(--muted);line-height:1.7;">
+      I am a passionate Frontend Developer with strong skills in Java, SQL, HTML, CSS, and JavaScript. I enjoy converting ideas into clean, responsive, and visually appealing interfaces. I focus on writing clean code, understanding user experience, and building practical solutions that work efficiently across devices.
+I am always eager to learn new technologies and improve myself through real-world projects.
+    </p>
+
+    <div class="timeline">
+      <div class="time-card"><h3>B.Tech – ECE</h3><div class="muted">Bharath University — 84%</div></div>
+      <div class="time-card"><h3>Intermediate</h3><div class="muted">75% — Sri Chaitanya</div></div>
+      <div class="time-card"><h3>SSC</h3><div class="muted">CGPA 9.2</div></div>
+      <div class="time-card"><h3>Internship</h3><div class="muted">QSpiders — Java, SQL, Web Dev</div></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="section">
+    <div class="section-title">Projects</div>
+
+    <div class="projects">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=1200">
+        <h3>Brain Age Detection System</h3>
+        <p style="color:var(--muted);">
+          ML-based model to detect neurological aging...
+        </p>
+        <div class="stack">Python · ML · Pandas</div>
+      </div>
+
+      <div class="card">
+        <img src="https://thumbs.dreamstime.com/b/advanced-visualization-food-safety-monitoring-refrigeration-systems-optimal-freshness-quality-control-image-346040306.jpg">
+        <h3>Food Quality Monitoring (IoT)</h3>
+        <p style="color:var(--muted);">
+          Sensor-based system to monitor temperature & humidity...
+        </p>
+        <div class="stack">Arduino · Sensors · IoT</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="section">
+    <div class="section-title">Technical Skills</div>
+
+    <div class="tech-grid">
+      <div class="tech-pill">Core Java</div>
+      <div class="tech-pill">SQL</div>
+      <div class="tech-pill">HTML5</div>
+      <div class="tech-pill">CSS3</div>
+      <div class="tech-pill">JavaScript</div>
+      <div class="tech-pill">Manual Testing</div>
+      <div class="tech-pill">OOP Concepts</div>
+    </div>
+  </section>
+
+  <!-- TECHNOLOGIES (REPLACES CERTIFICATES) -->
+  <section id="tech" class="section">
+    <div class="section-title">Technologies</div>
+
+    <div class="tech-cards">
+      <div class="tech-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/226/226777.png" width="80">
+        <h3 class="f1">Java Development</h3>
+        <p style="color:var(--muted);">Core Java, OOP, Exception Handling, Collections, JDBC</p>
+      </div>
+
+      <div class="tech-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/919/919826.png" width="80">
+        <h3 class="f2">Frontend Development</h3>
+        <p style="color:var(--muted);">HTML5, CSS3, Flexbox, Grid, UI/UX Layouts</p>
+      </div>
+
+      <div class="tech-box">
+        <img src="https://cdn-icons-png.flaticon.com/512/953/953969.png" width="80">
+        <h3 class="f3">SQL & Databases</h3>
+        <p style="color:var(--muted);">Queries, Joins, Functions, CRUD operations</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="section">
+    <div class="section-title">Contact</div>
+    <p style="color:var(--muted);">
+      📞 <strong style="color:#fff;">+91 8978820130</strong><br>
+      📧 <strong style="color:#fff;">maniagathamudi2003@gmail.com</strong>
+    </p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>© <span id="year"></span> Mani Ratnam — Software Developer</div>
+    <div></div>
+  </footer>
+</div>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  function toggleMenu(){
+    document.getElementById("mobileMenu").classList.toggle("show");
+  }
+</script>
+
+</body>
+</html>
